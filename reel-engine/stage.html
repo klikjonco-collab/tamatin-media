@@ -328,7 +328,7 @@ OBJ.target=(o)=>{const H=800;const el=D('a','left:0;top:0;width:1080px;height:'+
  const tn=num.querySelector('#tn');const to=o.to||10;
  return {el,H,up(t){const ex=1-E.in(P(t,o.t1-.3,.3));
   const r=E.out5(P(t,o.t0+.2,1.1));tn.textContent=Math.round(to*r);num.style.opacity=P(t,o.t0,.2)*ex;num.style.transform=`scale(${.9+.1*E.spring(P(t,o.t0+.1,.7))})`;
-  track.style.opacity=.16*P(t,o.t0+.2,.3)*ex;const f=E.out(P(t,o.fillAt,1.0));fill.style.width=912*f+'px';fill.style.opacity=ex;
+  track.style.opacity=.16*P(t,o.t0+.2,.3)*ex;const f=E.out(P(t,o.fillAt,1.0))*(o.frac||1);fill.style.width=912*f+'px';fill.style.opacity=ex;
   const q=E.out(P(t,o.labelAt,.5));lab.style.opacity=q*ex;lab.style.transform=`translateY(${(1-q)*18}px)`},
   ev(){for(let i=0;i<10;i++)ev(o.t0+.2+i*.1,'tick',.2);ev(o.fillAt,'whoosh',.4);ev(o.fillAt+.9,'chime',.5);ev(o.labelAt,'pop',.4)}}};
 
