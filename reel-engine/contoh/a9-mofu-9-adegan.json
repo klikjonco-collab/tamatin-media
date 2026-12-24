@@ -1,0 +1,342 @@
+{
+ "tema": "Samudra",
+ "nada": "gelap",
+ "dur": 38.4,
+ "fps": 30,
+ "scenes": [
+  {
+   "t0": 0,
+   "t1": 3.35,
+   "icon": "kalender",
+   "mode": "kata",
+   "icAt": 0.3,
+   "capAt": 1.75,
+   "cap": "Akhir Desember, waktunya rekap.",
+   "lines": [
+    {
+     "s": "Sebelum tahun habis,",
+     "at": 0.45
+    },
+    {
+     "s": "*coba hitung.*",
+     "at": 2.2
+    }
+   ],
+   "fs": 84
+  },
+  {
+   "t0": 3.35,
+   "t1": 6.5,
+   "icon": "bukucek",
+   "mode": "huruf",
+   "trOut": "soft",
+   "icAt": 3.6,
+   "capAt": 5.3,
+   "cap": "Hitung yang sampai halaman terakhir.",
+   "lines": [
+    {
+     "s": "Berapa buku yang",
+     "at": 3.7,
+     "stag": 0.05
+    },
+    {
+     "s": "benar-benar *tamat?*",
+     "at": 4.5,
+     "stag": 0.05
+    }
+   ]
+  },
+  {
+   "t0": 6.5,
+   "t1": 10.45,
+   "icon": "cek",
+   "mode": "kata",
+   "fs": 80,
+   "maxH": 290,
+   "icAt": 6.6,
+   "capAt": 9.9,
+   "cap": "Cuma yang tamat yang dihitung.",
+   "lines": [
+    {
+     "s": "_Bukan yang dibeli._",
+     "at": 6.65
+    },
+    {
+     "s": "_Bukan yang dimulai._",
+     "at": 7.9
+    },
+    {
+     "s": "*Yang tamat.*",
+     "at": 9.35,
+     "mode": "huruf",
+     "stag": 0.07
+    }
+   ]
+  },
+  {
+   "t0": 10.45,
+   "t1": 15.3,
+   "icon": "catatan",
+   "mode": "kata",
+   "icAt": 10.7,
+   "capAt": 13.5,
+   "cap": "Catatannya tersebar di mana-mana.",
+   "lines": [
+    {
+     "s": "Kebanyakan dari kita",
+     "at": 10.95
+    },
+    {
+     "s": "cuma *menebak.*",
+     "at": 12.15
+    }
+   ],
+   "fs": 84
+  },
+  {
+   "t0": 15.3,
+   "t1": 19.0,
+   "icon": "kilau",
+   "mode": "fade",
+   "icAt": 15.55,
+   "capAt": 17.7,
+   "cap": "Satu buku tamat pun sudah cukup.",
+   "lines": [
+    {
+     "s": "Angka kecil pun",
+     "at": 16.25
+    },
+    {
+     "s": "layak *dirayakan.*",
+     "at": 16.95
+    }
+   ]
+  },
+  {
+   "t0": 19.0,
+   "t1": 23.95,
+   "icon": "rak",
+   "mode": "huruf",
+   "icAt": 19.2,
+   "capAt": 21.9,
+   "cap": "Contoh saja, angkamu boleh berbeda.",
+   "lines": [
+    {
+     "s": "Tiga buku,",
+     "at": 19.2,
+     "stag": 0.06
+    },
+    {
+     "s": "*tiga dunia* selesai.",
+     "at": 20.5,
+     "stag": 0.045
+    }
+   ]
+  },
+  {
+   "t0": 23.95,
+   "t1": 28.8,
+   "icon": "bagikan",
+   "mode": "kata",
+   "icAt": 24.25,
+   "capAt": 27.4,
+   "cap": "Berbentuk kartu, siap diunggah.",
+   "lines": [
+    {
+     "s": "Rekap bulanan,",
+     "at": 25.2
+    },
+    {
+     "s": "siap *dibagikan.*",
+     "at": 26.25
+    }
+   ]
+  },
+  {
+   "t0": 28.8,
+   "t1": 33.3,
+   "icon": "mata",
+   "mode": "huruf",
+   "fs": 80,
+   "maxH": 290,
+   "icAt": 29.0,
+   "capAt": 32.0,
+   "cap": "Semua tamatmu terkumpul di satu tempat.",
+   "lines": [
+    {
+     "s": "Tahun depan,",
+     "at": 28.95,
+     "stag": 0.05
+    },
+    {
+     "s": "tidak perlu *menebak.*",
+     "at": 30.0,
+     "stag": 0.04
+    },
+    {
+     "s": "Tinggal _melihat._",
+     "at": 31.7,
+     "mode": "fade"
+    }
+   ]
+  },
+  {
+   "t0": 33.3,
+   "t1": 38.4,
+   "icon": "simpan",
+   "mode": "kata",
+   "icAt": 33.5,
+   "capAt": 35.8,
+   "cap": "Satu per satu, sampai halaman terakhir.",
+   "lines": [
+    {
+     "s": "Simpan video ini.",
+     "at": 33.5
+    },
+    {
+     "s": "Hitung *malam ini.*",
+     "at": 34.85
+    }
+   ]
+  }
+ ],
+ "objs": [
+  {
+   "type": "kalender",
+   "scene": 0,
+   "t0": 0.3,
+   "t1": 3.35,
+   "c0": 0.85,
+   "c1": 2.15,
+   "ring": 2.3
+  },
+  {
+   "type": "rak",
+   "scene": 1,
+   "y0": 940,
+   "t0": 3.75,
+   "t1": 10.45,
+   "cues": {
+    "beli": 6.7,
+    "mulai": 7.95,
+    "tamat": 9.4,
+    "tamatIdx": [
+     1,
+     8,
+     9
+    ],
+    "leanIdx": [
+     0,
+     2,
+     4,
+     6,
+     7
+    ]
+   }
+  },
+  {
+   "type": "catatan",
+   "scene": 3,
+   "t0": 10.6,
+   "t1": 15.3,
+   "notes": [
+    {
+     "s": "kayaknya 4?",
+     "x": 70,
+     "y": 10,
+     "w": 440,
+     "h": 210,
+     "r": -6,
+     "at": 11.6,
+     "from": -1,
+     "strike": 14.3
+    },
+    {
+     "s": "3... atau 5?",
+     "x": 560,
+     "y": 0,
+     "w": 440,
+     "h": 210,
+     "r": 5,
+     "at": 12.35,
+     "from": 1,
+     "tr": 5
+    },
+    {
+     "s": "lupa judulnya",
+     "x": 130,
+     "y": 290,
+     "w": 460,
+     "h": 210,
+     "r": 3,
+     "at": 13.15,
+     "from": -1
+    },
+    {
+     "s": "catatannya|di mana ya?",
+     "x": 560,
+     "y": 330,
+     "w": 440,
+     "h": 250,
+     "r": -4,
+     "at": 13.85,
+     "from": 1,
+     "fs": 64
+    }
+   ]
+  },
+  {
+   "type": "stempel",
+   "scene": 4,
+   "t0": 15.45,
+   "t1": 19.0,
+   "stampAt": 17.45
+  },
+  {
+   "type": "angka",
+   "scene": 5,
+   "t0": 19.1,
+   "t1": 23.95,
+   "cues": [
+    20.0,
+    20.75,
+    21.45
+   ]
+  },
+  {
+   "type": "kartu",
+   "scene": 6,
+   "t0": 24.35,
+   "t1": 28.8
+  },
+  {
+   "type": "hp",
+   "scene": 7,
+   "t0": 29.0,
+   "t1": 33.3,
+   "chips": [
+    {
+     "s": "Rekap bulanan",
+     "x": 30,
+     "y": 200,
+     "at": 30.9
+    },
+    {
+     "s": "Siap dibagikan",
+     "x": 640,
+     "y": 430,
+     "at": 31.7
+    }
+   ]
+  },
+  {
+   "type": "isian",
+   "scene": 8,
+   "t0": 33.5,
+   "t1": 38.4,
+   "dashAt": 34.9,
+   "hwAt": 35.6,
+   "pillAt": 33.95
+  }
+ ]
+}
