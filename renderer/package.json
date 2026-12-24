@@ -10,10 +10,8 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@fontsource/dm-sans": "^5.3.1",
     "@fontsource/literata": "^5.3.1",
-    "@fontsource/noto-serif": "^5.3.1",
-    "@fontsource/pinyon-script": "^5.3.1",
-    "@fontsource/plus-jakarta-sans": "^5.3.1"
+    "@fontsource/plus-jakarta-sans": "^5.3.1",
+    "playwright": "^1.49.0"
   }
 }

@@ -1,0 +1,62 @@
+{
+ "delima": {
+  "terang": {
+   "latar": "#F1F0F0",
+   "tinta": "#2C0107",
+   "aksen": "#C42759"
+  },
+  "gelap": {
+   "latar": "#1A0004",
+   "tinta": "#F5F3F4",
+   "aksen": "#E0507C"
+  }
+ },
+ "pasir": {
+  "terang": {
+   "latar": "#F4F1DE",
+   "tinta": "#0D1B2A",
+   "aksen": "#778D7A"
+  },
+  "gelap": {
+   "latar": "#0D1B2A",
+   "tinta": "#F4F1DE",
+   "aksen": "#93A895"
+  }
+ },
+ "samudra": {
+  "terang": {
+   "latar": "#EEF6FD",
+   "tinta": "#021024",
+   "aksen": "#5483B3"
+  },
+  "gelap": {
+   "latar": "#021024",
+   "tinta": "#EEF7FF",
+   "aksen": "#7DA0CA"
+  }
+ },
+ "lavender": {
+  "terang": {
+   "latar": "#F7EEF2",
+   "tinta": "#2F2140",
+   "aksen": "#8D73A8"
+  },
+  "gelap": {
+   "latar": "#241A2F",
+   "tinta": "#F7EEF2",
+   "aksen": "#B39CCB"
+  }
+ },
+ "hutan": {
+  "terang": {
+   "latar": "#EFF0E6",
+   "tinta": "#0F180A",
+   "aksen": "#5A6A31"
+  },
+  "gelap": {
+   "latar": "#0F180A",
+   "tinta": "#EEF0E4",
+   "aksen": "#838E57"
+  }
+ }
+}
