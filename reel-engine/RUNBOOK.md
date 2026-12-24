@@ -21,7 +21,11 @@ Contoh spec yang sudah jadi dan disetujui Kanu: `contoh/r1-tofu-7-adegan.json` (
 - Ada 4 tugas dengan jam digeser (tiap 15 menit), jadi SEGERA setelah memilih kartu, tandai dulu dengan `db_write` merge `renderAuto: {"status":"berjalan","voAt":<voMeta.at>,"at":<ms sekarang>,"tries":<tries lama+1>}` (pakai `ifVersion`; kalau 409, baca ulang: bila sudah "berjalan" oleh tugas lain, lewati kartu itu).
 - Alur Kanu: VO ditambahkan saat kartu di validasi, lalu kartu dipindah ke process. Jadi kartu yang masuk process sudah punya VO dan harus langsung dirender di jalan berikutnya.
 - hanya kartu reel (`jenis` memuat "A"). Kartu bertanda `manual` dilewati.
-Proses satu kartu per jalan kalau banyak (render ±1-2 menit/kartu), sisanya jalan berikutnya.
+## Antrean: satu per satu, berurutan
+- Satu kartu dikerjakan sampai tuntas (selesai atau gagal) sebelum kartu berikutnya dimulai. Jangan paralel.
+- Kalau ada kartu lain yang berstatus `renderAuto.status == "berjalan"` dengan `at` kurang dari 40 menit lalu, tugas ini BERHENTI (kartu itu sedang dikerjakan tugas lain, yang akan melanjutkan antrean).
+- Urutan antrean: kartu di kolom process diurut menurut `order` naik (yang paling atas dulu).
+- Setelah satu kartu tuntas, ulangi `db_query` (kartu baru mungkin masuk) dan lanjutkan ke kartu berikutnya yang memenuhi syarat. Berhenti hanya kalau tidak ada lagi. Perbarui `renderAuto.at` kartu yang sedang berjalan di tiap tahap panjang (setelah ambil VO, setelah render frame) supaya tidak dianggap macet.
 
 ## Mengambil VO
 Dokumen `vo/<idKartu>` berisi `data` (base64 mp3, bagian pertama), `n` (jumlah bagian), `size`. Kalau `n > 1`, ambil juga `vo/<idKartu>__p1` ... `__p<n-1>` (tiap satu berisi `data`) dan sambung berurutan. Pakai `db_get` dengan `as_file`, decode base64, tulis ke `vo.mp3`. Cek: ukuran byte harus sama dengan `voMeta.size`, dan `ffprobe` memberi durasi wajar (sekitar 15-45 dtk). Kalau tidak cocok, tandai gagal (jangan menebak).
