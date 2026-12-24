@@ -17,7 +17,9 @@ Contoh spec yang sudah jadi dan disetujui Kanu: `contoh/r1-tofu-7-adegan.json` (
 
 ## Menemukan kartu
 `db_query` koleksi `cards`, where `{"akun":"tamatin","col":"process","vo":true}`. Untuk tiap kartu:
-- lewati jika `voMeta` tidak ada, atau `renderAuto.voAt == voMeta.at` dan `renderAuto.status == "selesai"`, atau `renderAuto.voAt == voMeta.at` dan `renderAuto.tries >= 2`.
+- lewati jika `voMeta` tidak ada, atau `renderAuto.voAt == voMeta.at` dan `renderAuto.status == "selesai"`, atau `renderAuto.voAt == voMeta.at` dan `renderAuto.tries >= 2`, atau `renderAuto.status == "berjalan"` dengan `at` kurang dari 40 menit lalu (tugas lain sedang merendernya).
+- Ada 4 tugas dengan jam digeser (tiap 15 menit), jadi SEGERA setelah memilih kartu, tandai dulu dengan `db_write` merge `renderAuto: {"status":"berjalan","voAt":<voMeta.at>,"at":<ms sekarang>,"tries":<tries lama+1>}` (pakai `ifVersion`; kalau 409, baca ulang: bila sudah "berjalan" oleh tugas lain, lewati kartu itu).
+- Alur Kanu: VO ditambahkan saat kartu di validasi, lalu kartu dipindah ke process. Jadi kartu yang masuk process sudah punya VO dan harus langsung dirender di jalan berikutnya.
 - hanya kartu reel (`jenis` memuat "A"). Kartu bertanda `manual` dilewati.
 Proses satu kartu per jalan kalau banyak (render ±1-2 menit/kartu), sisanya jalan berikutnya.
 
