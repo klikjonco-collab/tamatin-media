@@ -188,7 +188,7 @@ window.render=function(t){
   s.ic.querySelectorAll('path,circle,rect,line,polyline').forEach(e=>e.style.strokeDashoffset=String(Math.max(0,1-draw)+icOut));
   s.ic.style.transform=`scale(${.9+.1*E.out(P(t,icA,.8))})`;s.ic.style.transformOrigin='30% 40%';
  });
- objs.forEach(o=>{const vis=t>=o.o.t0-.01&&t<o.o.t1+.01;o.box.style.visibility=vis?'visible':'hidden';if(vis)o.up(t)});
+ objs.forEach(o=>{const vis=t>=o.o.t0-.01&&t<o.o.t1+.01;o.box.style.visibility=vis?'visible':'hidden';if(vis){o.up(t);o.box.style.opacity=String(Math.min(E.out(P(t,o.o.t0,.25)),1-E.in(P(t,o.o.t1-.25,.25))))}});
  wipeAt(t);
  const fo=P(t,S.dur-.7,.7);G.fade.style.opacity=E.io(fo);
 };
