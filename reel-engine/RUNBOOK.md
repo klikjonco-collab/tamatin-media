@@ -21,6 +21,15 @@ Contoh spec yang sudah jadi dan disetujui Kanu: `contoh/r1-tofu-7-adegan.json` (
 - Ada 4 tugas dengan jam digeser (tiap 15 menit), jadi SEGERA setelah memilih kartu, tandai dulu dengan `db_write` merge `renderAuto: {"status":"berjalan","voAt":<voMeta.at>,"at":<ms sekarang>,"tries":<tries lama+1>}` (pakai `ifVersion`; kalau 409, baca ulang: bila sudah "berjalan" oleh tugas lain, lewati kartu itu).
 - Alur Kanu: VO ditambahkan saat kartu di validasi, lalu kartu dipindah ke process. Jadi kartu yang masuk process sudah punya VO dan harus langsung dirender di jalan berikutnya.
 - hanya kartu reel (`jenis` memuat "A"). Kartu bertanda `manual` dilewati.
+## Render ulang karena koreksi visual (tombol "Render ulang" di papan)
+- Kanu menulis koreksi di kolom "Koreksi visual" kartu (`koreksiVisual`) dan menekan tombol Render ulang. Papan menulis `renderReq: {at: <ms>, koreksi: "<teks>"}` di kartu.
+- Kartu butuh render ulang bila `renderReq` ada dan `renderReq.at > (renderAuto.reqAt || 0)`. Ini berlaku juga untuk kartu yang `renderAuto.status` sudah "selesai" untuk VO yang sama. Tetap wajib `voMeta` ada. Kartu bertanda "berjalan" (kurang dari 40 menit) dilewati seperti biasa.
+- Cara mengerjakan: JANGAN membuat spec dari nol. Ambil `reelA.spec` yang ada di kartu, terapkan koreksi per adegan/detik dari `renderReq.koreksi` (contoh: "adegan 2, rak dibuat lebih besar" -> ubah `sf`/`B`/`y0` objek adegan itu; "12-20 dtk layar app lebih besar" -> ubah objek `hp` yang mencakup rentang itu; teks diganti -> ubah `lines`/`cap`). Perubahan harus mengikuti aturan keras di atas (santai, tanpa harga, aturan funnel). Kalau koreksi kosong, render ulang apa adanya (hasil harus sama).
+- Cek visual (stills) di titik yang diubah, render, mix dengan VO yang sama, encode, push ke folder BARU (hapus folder lama kartu itu), upload blob baru, lalu tulis kartu: `previews[0]` baru (label sebut "koreksi: <ringkas>"), `reelA.videoUrl`, `reelA.spec`, `reelA.footage/scenes` bila teks berubah, `renderAuto: {"status":"selesai","voAt":<voMeta.at>,"reqAt":<renderReq.at>,"at":<ms>,"dur":<dtk>,"tries":<n>}`. Jangan menghapus `koreksiVisual` atau `renderReq`.
+- Saat render pertama (bukan ulang), isi juga `renderAuto.reqAt = renderReq.at` bila ada `renderReq` (supaya tidak dirender dua kali), jika tidak ada biarkan 0.
+- Gagal: `renderAuto: {"status":"gagal","voAt":..,"reqAt":<renderReq.at>,"msg":..,"tries":..}`; maksimal 2 percobaan per permintaan (`tries` dihitung ulang dari 0 tiap `renderReq.at` baru, simpan `renderAuto.reqAt` yang sama dengan permintaan yang sedang dikerjakan saat menandai "berjalan").
+- Saat menandai "berjalan", tulis juga `reqAt` = `renderReq.at` kalau ada.
+
 ## Antrean: satu per satu, berurutan
 - Satu kartu dikerjakan sampai tuntas (selesai atau gagal) sebelum kartu berikutnya dimulai. Jangan paralel.
 - Kalau ada kartu lain yang berstatus `renderAuto.status == "berjalan"` dengan `at` kurang dari 40 menit lalu, tugas ini BERHENTI (kartu itu sedang dikerjakan tugas lain, yang akan melanjutkan antrean).
