@@ -7,10 +7,10 @@ Contoh spec yang sudah jadi dan disetujui Kanu: `contoh/r1-tofu-7-adegan.json` (
 1. Render HANYA kalau VO sudah diunggah (`voMeta` ada di kartu). Tanpa VO: jangan render, jangan buat preview, jangan ubah apa pun.
 2. Tidak ada harga di mana pun. Tidak ada logo Tamatin di video. Tanpa "aku/saya/gue"; boleh "kamu", "kita", orang ketiga.
 3. Bahasa teks layar dan caption kecil santai (udah, nggak, aja, nyatet), tetap rapi tanda bacanya. Teks layar mengikuti kata-kata VO (boleh dilonggarkan, jangan diganti artinya). Jangan menulis ulang `voScript`: itu rekaman Kanu.
-4. Funnel (`funnel` di kartu):
-   - tofu: tidak ada ajakan ke produk di video. Jangan pakai objek `hp` dengan `pil` (alamat link). Ajakan link bio hanya di caption.
-   - mofu: produk boleh disebut/ditampilkan di akhir video, tanpa hard sell.
-   - bofu: hard selling penuh untuk Tamatin. Tampilkan `hp` dengan `pil` "tamatin-buku.pages.dev" dan penutup ajakan cek link di bio ("Cek link-nya di bio, sekarang!").
+4. Funnel (`funnel` di kartu) dan ajakan (CTA):
+   - tofu: ajakan HANYA komentar, simpan (save), dan bagikan (share). Tidak ada ajakan ke produk dan tidak ada "Cek link-nya di bio" di video maupun caption. Jangan pakai objek `hp` dengan `pil` (alamat link). Produk boleh disebut sekilas di tengah, bukan sebagai ajakan.
+   - mofu: produk boleh disebut/ditampilkan di akhir video, tanpa hard sell. Ajakan akhir: cek link di bio (video dan caption).
+   - bofu: hard selling penuh untuk Tamatin. Tampilkan `hp` dengan `pil` "tamatin-buku.pages.dev" dan penutup "Cek link-nya di bio, sekarang!" (video dan caption).
 5. Mode teks adegan: pakai `kata` dan `fade` bergantian (jangan `huruf`/mengetik). Kata penting diberi `*miring*`.
 6. Jangan mengubah: `reelA.voScript`, `reelA.caption`, `voMeta`, `col`, `jadwal`, `jenis`, `funnel`. Kartu tetap di kolom process; Kanu yang memindahkan.
 7. Render tidak boleh mengulang kalau sudah selesai untuk VO yang sama (lihat penanda `renderAuto`).
