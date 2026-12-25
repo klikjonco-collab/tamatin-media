@@ -107,4 +107,66 @@ const r3: Plan = {
       texts: [{s: 'Mau nyoba *Tamatin*?', at: 24.2, y: 270, size: 112, align: 'center'}], sfx: [k(25.32, 'pop', 0.7), k(25.4, 'chime', 0.5)]},
   ],
 };
-export const PLANS: Record<string, Plan> = {a3, a4, r2, r3};
+
+/* A5 · bofu · Lavender gelap · "Satu aplikasi untuk koleksi, progres, target, jurnal" */
+const a5: Plan = {
+  id: 'a5', tema: 'lavender', nada: 'gelap', dur: 21.0,
+  scenes: [
+    {t0: 0, t1: 4.3, v: 'FourFeatures', vp: {a: 1.85, b: 2.6, c: 3.05, d: 3.6},
+      texts: [{s: 'Dari *koleksi*, progres, target, sama jurnal baca,', at: 1.6, y: 250, size: 80, mode: 'fade'}],
+      sfx: [1.85, 2.6, 3.05, 3.6].map((t) => k(t, 'pop', 0.5))},
+    {t0: 4.3, t1: 6.36, enter: 'up', tone: 'alt', v: 'OneApp', vp: {a: 4.4},
+      texts: [{s: 'Semuanya di *satu* aplikasi.', at: 4.45, y: 1480, size: 104, align: 'center', x: 40, w: 1000}],
+      sfx: [k(4.5, 'swish', 0.4), k(5.15, 'pop', 0.6), k(5.2, 'chime', 0.4)]},
+    {t0: 6.36, t1: 9.8, enter: 'left', v: 'TitleFill', vp: {type: 6.55, fill: 8.2},
+      texts: [{s: 'Ketik *judulnya*,', at: 6.4, y: 250, size: 96}, {s: 'halaman sama *sampulnya* keisi sendiri.', at: 7.7, y: 400, size: 64, weight: 500, color: 'ink2', mode: 'fade'}],
+      sfx: [0, 1, 2, 3, 4, 5, 6, 7].map((i) => k(6.6 + i * 0.12, 'tick', 0.25)).concat([k(8.2, 'pop', 0.5), k(8.55, 'pop', 0.5), k(9.0, 'chime', 0.5)])},
+    {t0: 9.8, t1: 13.0, enter: 'right', tone: 'alt', v: 'PagesTarget', vp: {a: 9.9, b: 11.1},
+      texts: [{s: 'Update *halamanmu*,', at: 9.9, y: 250, size: 92, align: 'right'}, {s: 'target hariannya langsung *jalan*.', at: 11.05, y: 1500, size: 76, mode: 'fade'}],
+      sfx: [k(10.1, 'tick', 0.4), k(10.8, 'pop', 0.5), k(11.1, 'swish', 0.4), k(12.45, 'chime', 0.6)]},
+    {t0: 13.0, t1: 15.4, enter: 'up', v: 'OneTimeReceipt', vp: {a: 13.1, b: 14.1},
+      texts: [{s: 'Bayar *sekali*,', at: 13.1, y: 250, size: 100}, {s: 'tanpa *tagihan bulanan*.', at: 14.05, y: 1630, size: 76, mode: 'fade'}],
+      sfx: [k(13.2, 'swish', 0.4), k(13.9, 'thud', 0.6), k(14.1, 'swish', 0.5), k(14.3, 'thud', 0.3)]},
+    {t0: 15.4, t1: 18.0, enter: 'left', tone: 'alt', v: 'DemoTap', vp: {a: 15.6, tap: 17.2},
+      texts: [{s: 'Masih *ragu*?', at: 15.62, y: 250, size: 124, hide: 16.4}, {s: 'Coba *demo gratisnya* dulu.', at: 16.5, y: 1590, size: 80, align: 'center', x: 40, w: 1000}],
+      sfx: [k(15.7, 'pop', 0.4), k(15.95, 'pop', 0.4), k(17.2, 'tick', 0.7), k(17.3, 'chime', 0.6)]},
+    {t0: 18.0, t1: 21.0, enter: 'right', v: 'BioLink', vp: {a: 18.1, b: 19.25},
+      texts: [{s: 'Cek *link-nya* di bio,', at: 18.1, y: 250, size: 100}, {s: '*sekarang!*', at: 19.25, y: 560, size: 148, color: 'accent'}],
+      sfx: [k(18.5, 'pop', 0.5), k(19.25, 'chime', 0.7), k(19.3, 'pop', 0.5)]},
+  ],
+};
+
+/* A6 · bofu · Hutan terang · "POV: buku ke-10 tamat, bingkai profil terbuka" */
+const a6: Plan = {
+  id: 'a6', tema: 'hutan', nada: 'terang', dur: 21.9,
+  scenes: [
+    {t0: 0, t1: 3.75, v: 'ShelfTen', vp: {a: 2.75},
+      texts: [{s: 'POV: kamu baru namatin *buku ke-10.*', at: 1.7, y: 250, size: 88, mode: 'fade'}],
+      sfx: [k(2.95, 'thud', 0.7), k(3.28, 'chime', 0.6)]},
+    {t0: 3.75, t1: 7.15, enter: 'up', tone: 'alt', v: 'FrameUnlock', vp: {tap: 4.7, open: 5.6},
+      texts: [{s: 'Tandai *tamat*,', at: 4.06, y: 250, size: 104, align: 'right'}, {s: 'bingkai profilmu langsung *kebuka*.', at: 5.21, y: 1570, size: 70, align: 'center', x: 40, w: 1000}],
+      sfx: [k(4.72, 'tick', 0.7), k(5.62, 'chime', 0.7), k(5.75, 'pop', 0.4)]},
+    {t0: 7.15, t1: 10.0, enter: 'left', v: 'ShareStory', vp: {a: 7.3, b: 8.3},
+      texts: [{s: 'Kartu tamatnya siap kamu *share* di sosmed,', at: 7.71, y: 250, size: 78}],
+      sfx: [k(7.35, 'swish', 0.5)].concat([0, 1, 2, 3].map((i) => k(8.6 + i * 0.12, 'pop', 0.4)))},
+    {t0: 10.0, t1: 11.95, enter: 'right', tone: 'alt', v: 'NineColors', vp: {a: 10.15},
+      texts: [{s: 'ada *sembilan* pilihan warna.', at: 10.13, y: 1530, size: 84, align: 'center', x: 40, w: 1000, mode: 'fade'}],
+      sfx: [0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => k(10.3 + i * 0.19, 'tick', 0.3))},
+    {t0: 11.95, t1: 13.95, enter: 'up', v: 'ReadLog', vp: {a: 12.3},
+      texts: [{s: 'Jadi buku yang udah *kamu baca*,', at: 12.22, y: 250, size: 84}],
+      sfx: [0, 1, 2, 3].map((i) => k(12.6 + i * 0.3, 'pop', 0.45))},
+    {t0: 13.95, t1: 15.8, enter: 'fade', tone: 'alt', v: 'Gallery', vp: {a: 14.05},
+      texts: [{s: 'bisa kamu *pamerin* buktinya.', at: 14.01, y: 250, size: 92, align: 'right'}],
+      sfx: [k(14.45, 'thud', 0.5), k(14.9, 'chime', 0.5)]},
+    {t0: 15.8, t1: 17.4, enter: 'left', v: 'StampCover', vp: {a: 16.55},
+      texts: [{s: '*Tamatin* bukunya.', at: 16.15, y: 250, size: 128, align: 'center', x: 40, w: 1000}],
+      sfx: [k(16.57, 'thud', 0.9), k(16.6, 'pop', 0.5)]},
+    {t0: 17.4, t1: 19.0, enter: 'right', tone: 'alt', v: 'ProfileGrid', vp: {a: 17.6},
+      texts: [{s: '*Pamerin* buktinya.', at: 17.51, y: 250, size: 128, align: 'center', x: 40, w: 1000}],
+      sfx: [k(17.75, 'pop', 0.6)].concat([0, 1, 2, 3, 4].map((i) => k(18.1 + i * 0.22, 'tick', 0.3)))},
+    {t0: 19.0, t1: 21.9, enter: 'up', v: 'LinkSticker', vp: {a: 19.1, tap: 20.4},
+      texts: [{s: 'Cek *link-nya* di bio,', at: 19.04, y: 250, size: 98}, {s: '*sekarang!*', at: 20.13, y: 500, size: 150, color: 'accent'}],
+      sfx: [k(19.45, 'pop', 0.5), k(20.4, 'tick', 0.8), k(20.5, 'chime', 0.7)]},
+  ],
+};
+export const PLANS: Record<string, Plan> = {a3, a4, r2, r3, a5, a6};
