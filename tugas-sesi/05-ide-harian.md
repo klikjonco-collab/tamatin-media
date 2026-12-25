@@ -1,3 +1,6 @@
+# DINONAKTIFKAN (25 Des 2026)
+Perintah Kanu: ide harian diganti ide mingguan (09-ide-mingguan.md, Minggu 10.00 WIB mulai 3 Jan 2027). Pengingat 05.17 tidak dipasang lagi. Isi lama disimpan di bawah sebagai arsip.
+
 # Ide konten harian Papan Konten Eka (05.17 WIB)
 
 Untuk Kanu (Tamatin). @ekaagn_ DIJEDA: jangan buat kartu ide @ekaagn_. Semua ide akun "tamatin". Tamatin sudah rilis, soft/hard selling boleh. Tulis di awal hasil bacaan tugas yang diambil.
