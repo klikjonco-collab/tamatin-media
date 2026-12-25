@@ -27,16 +27,16 @@ ${[400, 500, 600, 700, 800].map(w => `@font-face{font-family:'Plus Jakarta Sans'
 .stage.tengah .txt{align-items:center}
 h1{margin:0;font-family:Caveat,cursive;font-weight:700;line-height:1.08;color:${C.ink};letter-spacing:0;text-wrap:balance}
 .k{font-weight:inherit;color:${C.acc}}
-.sub{margin:0;font-weight:800;font-size:34px;line-height:1.3;color:${C.ink};text-wrap:pretty}
-.isi{margin:0;font-weight:700;line-height:1.5;color:${C.body};text-wrap:pretty}
-.isi .k{color:${C.acc};font-weight:800}
+.sub{margin:0;font-weight:700;font-size:35px;line-height:1.3;color:${C.ink};text-wrap:pretty}
+.isi{margin:0;font-weight:400;line-height:1.5;color:${C.body};text-wrap:pretty}
+.isi .k{color:${C.acc};font-weight:700}
 .tanya{margin:0;font-family:Caveat,cursive;font-weight:700;line-height:1.12;color:${C.ink}}
 .poin{display:flex;flex-direction:column;gap:22px;width:100%}
 .row{display:flex;gap:22px;align-items:flex-start;text-align:left}
-.row .n{flex:none;width:52px;height:52px;border-radius:50%;background:${C.acc};color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:28px;margin-top:-2px}
+.row .n{flex:none;width:52px;height:52px;border-radius:50%;background:${C.acc};color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:28px;margin-top:-2px}
 .row .t{font-weight:700;line-height:1.45;color:${C.body}}
-.row .t .k{font-weight:800}
-.aksi{display:inline-block;margin-top:6px;padding:20px 44px;border-radius:999px;background:${C.acc};color:#fff;font-weight:800;font-size:34px;line-height:1.25}
+.row .t .k{font-weight:700}
+.aksi{display:inline-block;margin-top:6px;padding:20px 44px;border-radius:999px;background:${C.acc};color:#fff;font-weight:700;font-size:34px;line-height:1.25}
 .aksi .k{color:#fff}
 .vis{margin-top:auto;width:100%;display:none;align-items:center;justify-content:center;flex-direction:column}
 .stage.nat .txt{margin-top:0}
@@ -76,8 +76,10 @@ function slideHtml(sl, i, n, cfg) {
   let g = sl.gambar;
   if (!g && last && sl.aksi) { const [f, k] = pickComp(sl); g = { jenis: 'produk', file: f } }
   let t = '';
+  const subH = sl.sub ? `<p class="sub">${rich(sl.sub)}</p>` : '';
+  if (sl.subAtas) t += subH;
   if (sl.judul) t += `<h1 data-t>${rich(sl.judul)}</h1>`;
-  if (sl.sub) t += `<p class="sub">${rich(sl.sub)}</p>`;
+  if (!sl.subAtas) t += subH;
   (sl.isi || []).forEach(x => t += `<p class="isi" data-b>${rich(x)}</p>`);
   if (hasPoin) t += `<div class="poin">${sl.poin.map((x, k) => `<div class="row"><span class="n">${k + 1}</span><span class="t" data-b>${rich(x)}</span></div>`).join('')}</div>`;
   if (sl.tanya) t += `<p class="tanya" data-t>${rich(sl.tanya)}</p>`;
@@ -101,16 +103,12 @@ module.exports = async function (cfg0, inp, outDir) {
     const info = await pg.evaluate((REGH) => {
       const st = document.querySelector('.stage'), tx = st.querySelector('.txt'), vis = st.querySelector('.vis');
       const first = st.dataset.first === '1';
-      const titleSize = first ? 70 : 66;
-      let bs = first ? 35 : 34;
+      // ukuran tetap sesuai arahan Kanu: cover 70px, judul slide isi 64px (bold), sub judul 35px (bold), poin dan nomor bold, isi materi regular 30px; tidak diubah otomatis
       const setT = v => st.querySelectorAll('[data-t]').forEach(e => e.style.fontSize = v + 'px');
-      const setB = v => { st.querySelectorAll('[data-b]').forEach(e => e.style.fontSize = v + 'px'); st.querySelectorAll('.row .n').forEach(e => { e.style.width = e.style.height = Math.round(v * 1.6) + 'px'; e.style.fontSize = Math.round(v * 0.9) + 'px' }); };
-      let ts = titleSize; setT(ts); setB(bs);
+      const setB = v => { st.querySelectorAll('[data-b]').forEach(e => e.style.fontSize = v + 'px'); st.querySelectorAll('.row .n').forEach(e => { e.style.width = e.style.height = '50px'; e.style.fontSize = '28px' }); };
+      const ts = first ? 70 : 64, bs = 30; setT(ts); setB(bs);
+      st.querySelectorAll('.sub').forEach(e => e.style.fontSize = '35px');
       const minVis = vis ? (vis.querySelector('.buku,.berita') ? 190 : 380) : 0, gap = 36;
-      const fits = () => tx.offsetHeight + (vis ? gap + minVis : 0) <= REGH;
-      while (!fits() && bs > 26) { bs -= 1; setB(bs); }
-      while (!fits() && ts > 60) { ts -= 2; setT(ts); }
-      while (!fits() && bs > 25) { bs -= 1; setB(bs); }
       const th = tx.offsetHeight; let vh = 0, shown = false;
       if (vis) {
         const avail = REGH - th - gap;
