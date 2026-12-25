@@ -169,4 +169,42 @@ const a6: Plan = {
       sfx: [k(19.45, 'pop', 0.5), k(20.4, 'tick', 0.8), k(20.5, 'chime', 0.7)]},
   ],
 };
-export const PLANS: Record<string, Plan> = {a3, a4, r2, r3, a5, a6};
+
+/* A7 · tofu · Delima gelap · "Satu lembar sehari, setahun dapet berapa buku?" */
+const a7: Plan = {
+  id: 'a7', tema: 'delima', nada: 'gelap', dur: 32.0,
+  scenes: [
+    {t0: 0, t1: 4.5, v: 'OnePage', vp: {flips: [1.0, 2.1, 3.2]},
+      texts: [{s: 'Satu lembar sehari, setahun dapet *berapa buku?*', at: 0.5, y: 250, size: 92}],
+      sfx: [k(1.0, 'swish', 0.4), k(1.7, 'tick', 0.4), k(2.1, 'swish', 0.4), k(2.8, 'tick', 0.4), k(3.2, 'swish', 0.4), k(3.9, 'tick', 0.4)]},
+    {t0: 4.5, t1: 5.75, enter: 'left', tone: 'alt', v: 'CalcStart', vp: {a: 4.55, press: 5.1},
+      texts: [{s: 'Kita *hitung.*', at: 4.6, y: 260, size: 150, align: 'center', x: 40, w: 1000}],
+      sfx: [0, 1, 2, 3, 4, 5].map((i) => k(4.72 + i * 0.1, 'tick', 0.25)).concat([k(5.12, 'pop', 0.6)])},
+    {t0: 5.75, t1: 7.9, enter: 'up', v: 'TwoPages', vp: {flip: 6.55, eq: 6.95},
+      texts: [{s: 'Satu lembar itu *dua halaman.*', at: 5.9, y: 250, size: 92, align: 'right'}],
+      sfx: [k(6.55, 'swish', 0.5), k(6.97, 'pop', 0.6)]},
+    {t0: 7.9, t1: 10.1, enter: 'right', tone: 'alt', v: 'DaysGrid', vp: {a: 8.3, dur: 1.5},
+      texts: [{s: 'Kali *365 hari,*', at: 8.05, y: 250, size: 118}],
+      sfx: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => k(8.35 + i * 0.15, 'tick', 0.2))},
+    {t0: 10.1, t1: 12.4, enter: 'up', v: 'PageStack', vp: {a: 10.4},
+      texts: [{s: 'jadi *730 halaman.*', at: 10.35, y: 1530, size: 108, align: 'center', x: 40, w: 1000}],
+      sfx: [0, 1, 2, 3, 4, 5, 6, 7].map((i) => k(10.45 + i * 0.17, 'tick', 0.22)).concat([k(12.0, 'chime', 0.5)])},
+    {t0: 12.4, t1: 15.6, enter: 'left', tone: 'alt', v: 'BookThick', vp: {a: 13.0},
+      texts: [{s: 'Buat buku setebal *250 halaman,*', at: 12.95, y: 250, size: 90}],
+      sfx: [k(13.05, 'swish', 0.5), k(14.3, 'thud', 0.45)]},
+    {t0: 15.6, t1: 17.95, enter: 'up', v: 'ThreeBooks', vp: {a: 15.85, done: 17.4},
+      texts: [{s: 'itu hampir *3 buku* tamat.', at: 15.9, y: 250, size: 100, align: 'right'}],
+      cap: {s: 'Hitungan untuk buku setebal 250 halaman.', at: 16.9, y: 1570, align: 'center', x: 40, w: 1000},
+      sfx: [k(16.35, 'pop', 0.5), k(16.85, 'pop', 0.5), k(17.45, 'chime', 0.5)]},
+    {t0: 17.95, t1: 21.8, enter: 'right', tone: 'alt', v: 'SmallTarget', vp: {a: 18.2, week: 19.75},
+      texts: [{s: 'Targetnya *kecil banget,*', at: 18.2, y: 250, size: 100, hide: 19.5}, {s: 'jadi *gampang dijaga* tiap hari.', at: 19.7, y: 250, size: 94}],
+      sfx: [k(18.5, 'pop', 0.5), k(19.1, 'chime', 0.4)].concat([0, 1, 2, 3, 4, 5, 6].map((i) => k(19.8 + i * 0.26, 'tick', 0.45)))},
+    {t0: 21.8, t1: 27.4, enter: 'up', v: 'TargetStreak', vp: {a: 22.0, streak: 23.2, no: 24.9, yes: 25.9, up: 26.75},
+      texts: [{s: '*Tamatin* nyatet target harian dan *streak-mu,*', at: 21.9, y: 250, size: 84, hide: 24.4}, {s: 'biar tahu hari ini *udah cukup* atau belum.', at: 24.5, y: 250, size: 80}],
+      sfx: [k(22.05, 'pop', 0.4), k(23.25, 'pop', 0.5), k(25.9, 'swish', 0.4), k(26.55, 'chime', 0.6), k(26.78, 'pop', 0.5)]},
+    {t0: 27.4, t1: 32.0, enter: 'left', tone: 'alt', v: 'AskComment', vp: {a: 28.4, type: 30.0, send: 30.9, save: 31.1},
+      texts: [{s: 'Kamu sehari sanggup *berapa lembar?*', at: 27.95, y: 250, size: 84, hide: 29.65}, {s: 'Tulis di *komentar,* ya.', at: 29.9, y: 250, size: 108}],
+      sfx: [k(28.4, 'pop', 0.45), k(28.9, 'pop', 0.45), k(29.4, 'pop', 0.45), k(30.9, 'tick', 0.6), k(31.1, 'chime', 0.4)]},
+  ],
+};
+export const PLANS: Record<string, Plan> = {a3, a4, r2, r3, a5, a6, a7};
