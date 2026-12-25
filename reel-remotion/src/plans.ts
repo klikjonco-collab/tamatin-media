@@ -207,4 +207,33 @@ const a7: Plan = {
       sfx: [k(28.4, 'pop', 0.45), k(28.9, 'pop', 0.45), k(29.4, 'pop', 0.45), k(30.9, 'tick', 0.6), k(31.1, 'chime', 0.4)]},
   ],
 };
-export const PLANS: Record<string, Plan> = {a3, a4, r2, r3, a5, a6, a7};
+/* A8 · mofu · Pasir terang · "Tumpukan buku belum dibaca bukan tanda gagal" */
+const a8: Plan = {
+  id: 'a8', tema: 'pasir', nada: 'terang', dur: 32.6,
+  scenes: [
+    {t0: 0, t1: 2.9, v: 'Lexicon', vp: {word: 1.55},
+      texts: [{s: 'Pernah dengar istilah *tsundoku?*', at: 0.45, y: 250, size: 104, align: 'center', x: 60, w: 960}], sfx: [k(0.2, 'swish', 0.4), k(1.55, 'pop', 0.6)]},
+    {t0: 2.9, t1: 5.65, enter: 'left', tone: 'base', v: 'BagBuy', vp: {a: 3.3},
+      texts: [{s: 'Istilah Jepang buat kebiasaan *beli buku,*', at: 3.05, y: 250, size: 88}], sfx: [k(3.85, 'thud', 0.35), k(4.3, 'thud', 0.35), k(4.75, 'thud', 0.4)]},
+    {t0: 5.65, t1: 8.3, enter: 'up', v: 'Tower', vp: {a: 5.75, tag: 7.1},
+      texts: [{s: 'terus *ditumpuk* dan belum dibaca.', at: 5.8, y: 250, size: 94, align: 'right'}], sfx: [0, 1, 2, 3, 4, 5].map((i) => k(6.0 + i * 0.17, 'tick', 0.45)).concat([k(7.1, 'pop', 0.5)])},
+    {t0: 8.3, t1: 10.7, enter: 'fade', v: 'StampNo', vp: {hit: 8.75, cross: 9.45},
+      texts: [{s: 'Tapi tumpukan itu *bukan* tanda gagal.', at: 8.4, y: 250, size: 96, align: 'center', x: 60, w: 960}], sfx: [k(8.95, 'thud', 0.6), k(9.45, 'swish', 0.5)]},
+    {t0: 10.7, t1: 13.45, enter: 'right', v: 'Curious', vp: {a: 10.95},
+      texts: [{s: 'Itu tanda kamu masih *penasaran.*', at: 10.8, y: 260, size: 100}], sfx: [k(11.0, 'chime', 0.5), k(11.6, 'pop', 0.35), k(12.1, 'pop', 0.35)]},
+    {t0: 13.45, t1: 16.85, enter: 'up', v: 'PullOne', vp: {a: 14.9},
+      texts: [{s: 'Yang perlu _dilakuin:_', at: 13.55, y: 250, size: 76}, {s: 'pilih *satu buku* dari tumpukan,', at: 15.0, y: 360, size: 92}], sfx: [k(14.95, 'swish', 0.5), k(16.05, 'pop', 0.6)]},
+    {t0: 16.85, t1: 20.75, enter: 'left', v: 'PageMark', vp: {a: 17.05, note: 19.0},
+      texts: [{s: 'baca *sedikit* tiap hari,', at: 16.95, y: 250, size: 96, align: 'right', hide: 18.35}, {s: 'dan catat sampai *halaman berapa.*', at: 18.5, y: 250, size: 90, align: 'right'}],
+      sfx: [0, 1, 2, 3].map((i) => k(17.2 + i * 0.42, 'swish', 0.3)).concat([k(19.05, 'tick', 0.7), k(19.25, 'chime', 0.4)])},
+    {t0: 20.75, t1: 23.2, enter: 'up', v: 'AppIn', vp: {a: 20.85},
+      texts: [{s: 'Nah, itu alasan *Tamatin* ada.', at: 20.85, y: 250, size: 98, align: 'center', x: 60, w: 960}], sfx: [k(20.95, 'swish', 0.5), k(21.5, 'chime', 0.5)]},
+    {t0: 23.2, t1: 27.3, enter: 'fade', v: 'RackTarget', vp: {a: 23.3, target: 25.5},
+      texts: [{s: '*Satu rak* buat semua bukumu,', at: 23.3, y: 250, size: 90, hide: 25.35}, {s: 'lengkap sama *target harian,*', at: 25.5, y: 250, size: 90}], sfx: [k(23.35, 'pop', 0.4), k(25.55, 'pop', 0.5), k(26.85, 'chime', 0.4)]},
+    {t0: 27.3, t1: 30.45, enter: 'right', v: 'ToFinished', vp: {a: 27.55},
+      texts: [{s: 'biar tumpukan itu pelan-pelan jadi *buku tamat.*', at: 27.4, y: 250, size: 86, align: 'center', x: 60, w: 960}], sfx: [0, 1, 2, 3, 4].map((i) => k(28.1 + i * 0.42, 'tick', 0.6)).concat([k(30.0, 'chime', 0.6)])},
+    {t0: 30.45, t1: 32.6, enter: 'up', v: 'BioTap', vp: {tap: 31.35},
+      texts: [{s: 'Cek link-nya di *bio,* ya.', at: 30.55, y: 340, size: 104, align: 'center', x: 40, w: 1000}], sfx: [k(31.35, 'tick', 0.8), k(31.45, 'pop', 0.5)]},
+  ],
+};
+export const PLANS: Record<string, Plan> = {a3, a4, r2, r3, a5, a6, a7, a8};
