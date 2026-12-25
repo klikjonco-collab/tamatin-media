@@ -104,6 +104,7 @@ function sceneHtml(sc,i,n,cfg,p){
   const [inp,outDir]=process.argv.slice(2);fs.mkdirSync(outDir,{recursive:true});
   const cfg0=JSON.parse(fs.readFileSync(inp,'utf8'));
   const kind=cfg0.kind||'carousel';
+  if(kind==='carousel'&&!cfg0.desainLama){await require('./render-kartu.js')(cfg0,inp,outDir);return}
   let seed=0;String(cfg0.id||inp).split('').forEach(c=>seed=(seed*31+c.charCodeAt(0))>>>0);
   const temas=Object.keys(TEMA);
   const cfg={kind,tema:(cfg0.tema||temas[seed%temas.length]).toLowerCase(),nada:(cfg0.nada||(seed%2?'gelap':'terang')).toLowerCase(),ikon:cfg0.ikon!=null?cfg0.ikon:seed%ICONS.length};
