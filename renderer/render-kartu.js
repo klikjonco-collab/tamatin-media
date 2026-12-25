@@ -27,16 +27,16 @@ ${[400, 500, 600, 700, 800].map(w => `@font-face{font-family:'Plus Jakarta Sans'
 .stage.tengah .txt{align-items:center}
 h1{margin:0;font-family:Caveat,cursive;font-weight:700;line-height:1.08;color:${C.ink};letter-spacing:0;text-wrap:balance}
 .k{font-weight:inherit;color:${C.acc}}
-.sub{margin:0;font-weight:700;font-size:35px;line-height:1.3;color:${C.ink};text-wrap:pretty}
+.sub{margin:0;font-weight:700;font-size:40px;line-height:1.3;color:${C.ink};text-wrap:pretty}
 .isi{margin:0;font-weight:400;line-height:1.5;color:${C.body};text-wrap:pretty}
 .isi .k{color:${C.acc};font-weight:700}
-.tanya{margin:0;font-family:Caveat,cursive;font-weight:700;line-height:1.12;color:${C.ink}}
-.poin{display:flex;flex-direction:column;gap:22px;width:100%}
-.row{display:flex;gap:22px;align-items:flex-start;text-align:left}
-.row .n{flex:none;width:52px;height:52px;border-radius:50%;background:${C.acc};color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:28px;margin-top:-2px}
-.row .t{font-weight:700;line-height:1.45;color:${C.body}}
+.tanya{margin:0;font-family:Caveat,cursive;font-weight:700;line-height:1.12;color:${C.ink};font-size:64px}
+.poin{display:flex;flex-direction:column;gap:20px;width:100%}
+.row{display:flex;gap:26px;align-items:flex-start;text-align:left}
+.row .n{flex:none;width:64px;height:64px;border-radius:50%;background:${C.acc};color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:38px;margin-top:2px}
+.row .t{font-weight:700;line-height:1.3;color:${C.body}}
 .row .t .k{font-weight:700}
-.aksi{display:inline-block;margin-top:6px;padding:20px 44px;border-radius:999px;background:${C.acc};color:#fff;font-weight:700;font-size:34px;line-height:1.25}
+.aksi{display:inline-block;margin-top:6px;padding:20px 44px;border-radius:999px;background:${C.acc};color:#fff;font-weight:700;font-size:40px;line-height:1.25}
 .aksi .k{color:#fff}
 .vis{margin-top:auto;width:100%;display:none;align-items:center;justify-content:center;flex-direction:column}
 .stage.nat .txt{margin-top:0}
@@ -103,11 +103,11 @@ module.exports = async function (cfg0, inp, outDir) {
     const info = await pg.evaluate((REGH) => {
       const st = document.querySelector('.stage'), tx = st.querySelector('.txt'), vis = st.querySelector('.vis');
       const first = st.dataset.first === '1';
-      // ukuran tetap sesuai arahan Kanu: cover 70px, judul slide isi 64px (bold), sub judul 35px (bold), poin dan nomor bold, isi materi regular 30px; tidak diubah otomatis
-      const setT = v => st.querySelectorAll('[data-t]').forEach(e => e.style.fontSize = v + 'px');
-      const setB = v => { st.querySelectorAll('[data-b]').forEach(e => e.style.fontSize = v + 'px'); st.querySelectorAll('.row .n').forEach(e => { e.style.width = e.style.height = '50px'; e.style.fontSize = '28px' }); };
-      const ts = first ? 70 : 64, bs = 30; setT(ts); setB(bs);
-      st.querySelectorAll('.sub').forEach(e => e.style.fontSize = '35px');
+      // ukuran tetap sesuai arahan Kanu (25 Des 2026): hook cover 96px, judul slide 64px bold, isi materi regular 48px,
+      // poin bold 48px dengan nomor di lingkaran merah, sub judul 40px bold. Tidak diubah otomatis.
+      const ts = first ? 96 : 64, bs = 48;
+      st.querySelectorAll('[data-t]').forEach(e => e.style.fontSize = (e.classList.contains('tanya') ? 64 : ts) + 'px');
+      st.querySelectorAll('[data-b]').forEach(e => e.style.fontSize = bs + 'px');
       const minVis = vis ? (vis.querySelector('.buku,.berita') ? 190 : 380) : 0, gap = 36;
       const th = tx.offsetHeight; let vh = 0, shown = false;
       if (vis) {
