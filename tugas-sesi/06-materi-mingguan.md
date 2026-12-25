@@ -1,0 +1,11 @@
+# Materi konten Tamatin mingguan (Minggu 18.32 WIB)
+
+Siapkan materi tertulis untuk akun sampingan kutipan buku yang mendukung penjualan Tamatin. Jangan posting, jadwalkan, kirim pesan/email, atau ubah dokumen selain dua dokumen di bawah.
+
+1. Baca "Sistem konten Tamatin" (Claude Docs id a7af2e2f-a933-4f8b-8068-a4bb99a5d303, https://claude.ai/artifact/MhyEfXqayn5V58XSq3w11t). Panggil guide topic.index sebelum pemakaian pertama dan topic.editing sebelum menambah baris tabel. Sumber kebenaran: bauran, fase penjualan, tautan ajakan, aturan menulis, fakta produk, arsip topik.
+2. Pekan yang disiapkan: Senin-Minggu setelah hari ini (WIB).
+3. 8 materi sesuai bauran: bawaan 4 carousel (1 edukasi murni, 2 soft selling, 1 hard selling) + 4 reels (2 TOFU, 1 MOFU, 1 BOFU). Jangan ulang topik di Arsip topik. Carousel dan reels bergantian Senin-Minggu.
+4. Tiap materi. Carousel: jenis, topik, judul slide 1 (hook singkat kontradiktif/paradoksal), 7-10 slide (satu gagasan pendek per slide, tanpa data/sumber di slide), ajakan di slide terakhir, caption (orang ketiga, sedikit reflektif), catatan sumber terpisah (judul buku, penulis). Reels: funnel, topik, hook 3 detik, naskah dibacakan Kanu (maks 45 dtk, 90-110 kata, santai), ajakan penutup, caption, catatan sumber. Insight dengan kata sendiri; kutipan maks satu kalimat pendek per buku. Edukasi murni/TOFU tanpa produk; soft/MOFU sebut Tamatin sebagai alat; hard/BOFU bahas Tamatin langsung. Ajakan jualan mengikuti "Fase penjualan" di dokumen; bila "Tautan ajakan" belum ada, tulis "tautan di bio" dan sebut di laporan. Fakta produk hanya dari dokumen. Olah teks dengan anti-ai-writing dan dumbify.
+5. Simpan: dokumen Claude Docs baru "Materi konten Tamatin, pekan <tanggal Senin>" (tabel ringkas 8 materi + satu bagian per materi), lalu tambah 8 baris ke tabel "Arsip topik" (Minggu, Format, Jenis, Topik, Buku).
+6. Cadangan bila dokumen tidak terbaca: audiens pekerja 9-to-5, pekerja pabrik/lapangan, orang yang bangkit setelah putus, generasi sandwich; tema pendidikan, membaca, belajar terus; fase penjualan daftar tunggu; Tamatin = aplikasi pelacak buku (rak buku, target harian dan streak, catatan dan kutipan, statistik dan rekap, bingkai), sekali beli, data di perangkat.
+7. Laporan ke Kanu: pekan, tautan dokumen, 8 topik + jenis, hal yang perlu diputuskan. Jangan klaim ada yang sudah diposting.
