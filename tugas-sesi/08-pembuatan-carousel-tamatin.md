@@ -28,3 +28,11 @@ Berlaku untuk carousel BARU dan yang belum masuk Scheduling. Carousel yang sudah
 - Tanpa harga di slide mana pun. Ada draf bofu lama yang menyebut harga sekali bayar (mis. bank-bofu-33); hapus saat render, karena slide CTA lama diganti.
 - Logo di pojok kiri atas semua slide: ICON SAJA, tanpa teks "Tamatin" (perintah Kanu 28 Des 2026). Ikon ada di kanvas; teks HTML .brand sudah dihapus dari renderer (slide biasa dan slide CTA).
 - Perintah Kanu 28 Des 2026: tampilan carousel dan slide CTA di atas berlaku SEMENTARA sebagai standar semua carousel yang belum terjadwal. Kanu akan memberikan footage asli HP dan laptop; saat diterima, ganti renderer/aset/hp-beranda.webp (HP, rasio sekitar 19,3:9) dan renderer/aset/laptop-rak.webp (laptop, landscape 16:10 atau 16:9, tanpa bilah browser), lalu commit. Jangan mengubah carousel yang sudah terjadwal atau tayang.
+
+## Carousel di kolom Process (job status "antre")
+Papan tidak lagi merender carousel sendiri (desain lama). Kartu carousel di kolom process dengan job `status:"antre"` dikerjakan di pengecekan tiap jam:
+1. Susun deck dari `carousel.slides` kartu sesuai aturan `ctaTerpisah` (buang `aksi` penutup bila mengarah ke produk, tambah slide CTA di paling akhir; total 7-10 slide; tanpa harga; tanpa "aku/saya").
+2. Render dengan `node renderer/render.js deck.json outdir`, push PNG ke folder baru di repo, konversi JPEG, `upload_asset` ke papan.
+3. `db_write` merge `carousel.gambar` (url /_blob), `carousel.slides` (termasuk CTA), `carousel.status:"jadi"`, job selesai; pindahkan kartu ke "final" dengan `finalAt`.
+4. Kirim preview semua slide + zip "<tanggal> <judul>" ke Kanu.
+Carousel yang sudah terjadwal atau tayang tidak disentuh.
