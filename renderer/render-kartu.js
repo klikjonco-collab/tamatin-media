@@ -92,7 +92,7 @@ function visHtml(g) {
 
 function ctaHtml(sl, i, n, cfg) {
   const kanvas = sl.kanvas || ((i + cfg.mulai) % 2 ? 'krem' : 'putih');
-  const lap = sl.laptop || 'hp-rak.webp', hp = sl.hp || 'hp-beranda.webp';
+  const lap = sl.laptop || 'laptop-rak.webp', hp = sl.hp || 'hp-beranda.webp';
   let t = '';
   if (sl.judul) t += `<h1>${rich(sl.judul)}</h1>`;
   (sl.isi || []).forEach(x => t += `<p class="isi">${rich(x)}</p>`);
@@ -100,7 +100,7 @@ function ctaHtml(sl, i, n, cfg) {
   if (sl.poin && sl.poin.length) t += `<div class="poin">${sl.poin.map((x, k) => `<div class="row"><span class="n">${k + 1}</span><span class="t">${rich(x)}</span></div>`).join('')}</div>`;
   if (sl.aksi) t += `<div class="aksi">${rich(sl.aksi)}</div>`;
   return `<div class="root"><img class="bg" src="aset/kanvas-${kanvas}.png"><div class="brand">Tamatin</div>
-<div class="stage cta" data-first="0"><div class="txt">${t}</div><div class="dev"><div class="lap"><div class="scr"><img src="aset/${lap}" style="object-position:50% ${sl.laptopY == null ? 62 : sl.laptopY}%"></div><div class="base"></div></div><div class="s23"><i class="pb p1"></i><i class="pb p2"></i><div class="scn"><img src="aset/${hp}"></div></div></div></div><div class="foot">@tamatinbooks · ${i + 1}/${n}</div></div>`;
+<div class="stage cta" data-first="0"><div class="txt">${t}</div><div class="dev"><div class="lap"><div class="scr"><img src="aset/${lap}" style="object-position:50% ${sl.laptopY == null ? 0 : sl.laptopY}%"></div><div class="base"></div></div><div class="s23"><i class="pb p1"></i><i class="pb p2"></i><div class="scn"><img src="aset/${hp}"></div></div></div></div><div class="foot">@tamatinbooks · ${i + 1}/${n}</div></div>`;
 }
 function slideHtml(sl, i, n, cfg) {
   if (sl.cta) return ctaHtml(sl, i, n, cfg);
