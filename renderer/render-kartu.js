@@ -71,8 +71,12 @@ h1{margin:0;font-family:Caveat,cursive;font-weight:700;line-height:1.08;color:${
 .lap .scr{width:560px;height:350px;border:12px solid #111;border-bottom-width:14px;border-radius:20px 20px 4px 4px;background:#f4f1e6;overflow:hidden;box-shadow:0 20px 36px rgba(0,0,0,.25)}
 .lap .scr img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
 .lap .base{width:640px;height:18px;margin-left:-40px;background:linear-gradient(#cfd2d8,#9fa3ab);border-radius:2px 2px 18px 18px;box-shadow:0 8px 14px rgba(0,0,0,.2)}
-.dev .phone{position:absolute;right:0;bottom:6px;height:330px;padding:9px;border-radius:50px}
-.dev .phone img{height:100%;border-radius:42px}
+.dev .s23{position:absolute;right:6px;bottom:6px;height:362px;width:173px;padding:7px 5px;border-radius:20px;background:linear-gradient(150deg,#3a3d43,#121316 55%,#2a2c31);border:1.5px solid #565a63;box-shadow:0 22px 38px rgba(0,0,0,.32),inset 0 0 0 1px rgba(255,255,255,.06)}
+.dev .s23 .scn{position:relative;width:100%;height:100%;border-radius:15px;overflow:hidden;background:#000}
+.dev .s23 .scn img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.dev .s23 .scn:after{content:'';position:absolute;left:50%;top:7px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#0b0b0d;box-shadow:0 0 0 1.5px rgba(255,255,255,.12)}
+.dev .s23 .pb{position:absolute;right:-4px;width:3px;border-radius:2px;background:linear-gradient(90deg,#565a63,#2a2c31)}
+.dev .s23 .p1{top:96px;height:52px}.dev .s23 .p2{top:164px;height:34px}
 `;
 const COMP = [[/tamat|pamer|bukti|kartu/i, 'kartu-tamat.webp', 'kartu'], [/catat|poin|tulis|kalimat/i, 'hp-catatan.webp', 'phone'], [/rak|tumpuk|koleksi/i, 'hp-rak.webp', 'phone'], [/hari|target|streak|statistik|halaman/i, 'hp-statistik.webp', 'phone']];
 function pickComp(sl) { const t = [sl.judul, sl.sub, (sl.isi || []).join(' '), (sl.poin || []).join(' '), sl.tanya, sl.aksi].join(' '); for (const [re, f, k] of COMP) if (re.test(t)) return [f, k]; return ['hp-beranda.webp', 'phone'] }
@@ -96,7 +100,7 @@ function ctaHtml(sl, i, n, cfg) {
   if (sl.poin && sl.poin.length) t += `<div class="poin">${sl.poin.map((x, k) => `<div class="row"><span class="n">${k + 1}</span><span class="t">${rich(x)}</span></div>`).join('')}</div>`;
   if (sl.aksi) t += `<div class="aksi">${rich(sl.aksi)}</div>`;
   return `<div class="root"><img class="bg" src="aset/kanvas-${kanvas}.png"><div class="brand">Tamatin</div>
-<div class="stage cta" data-first="0"><div class="txt">${t}</div><div class="dev"><div class="lap"><div class="scr"><img src="aset/${lap}"></div><div class="base"></div></div><div class="phone"><img src="aset/${hp}"></div></div></div><div class="foot">@tamatinbooks · ${i + 1}/${n}</div></div>`;
+<div class="stage cta" data-first="0"><div class="txt">${t}</div><div class="dev"><div class="lap"><div class="scr"><img src="aset/${lap}"></div><div class="base"></div></div><div class="s23"><i class="pb p1"></i><i class="pb p2"></i><div class="scn"><img src="aset/${hp}"></div></div></div></div><div class="foot">@tamatinbooks · ${i + 1}/${n}</div></div>`;
 }
 function slideHtml(sl, i, n, cfg) {
   if (sl.cta) return ctaHtml(sl, i, n, cfg);
