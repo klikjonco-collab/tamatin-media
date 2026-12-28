@@ -68,7 +68,7 @@ h1{margin:0;font-family:Caveat,cursive;font-weight:700;line-height:1.08;color:${
 .stage.cta .aksi{font-size:36px;padding:18px 40px;margin-top:8px}
 .dev{position:relative;margin-top:auto;width:820px;height:380px;flex:none}
 .lap{position:absolute;left:0;bottom:0;width:560px}
-.lap .scr{width:560px;height:350px;border:12px solid #111;border-bottom-width:14px;border-radius:20px 20px 4px 4px;background:#f4f1e6;overflow:hidden;box-shadow:0 20px 36px rgba(0,0,0,.25)}
+.lap .scr{width:560px;height:350px;border:5px solid #111;border-bottom-width:7px;border-radius:14px 14px 3px 3px;background:#f4f1e6;overflow:hidden;box-shadow:0 20px 36px rgba(0,0,0,.25)}
 .lap .scr img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
 .lap .base{width:640px;height:18px;margin-left:-40px;background:linear-gradient(#cfd2d8,#9fa3ab);border-radius:2px 2px 18px 18px;box-shadow:0 8px 14px rgba(0,0,0,.2)}
 .dev .s23{position:absolute;right:6px;bottom:6px;height:362px;width:173px;padding:7px 5px;border-radius:20px;background:linear-gradient(150deg,#3a3d43,#121316 55%,#2a2c31);border:1.5px solid #565a63;box-shadow:0 22px 38px rgba(0,0,0,.32),inset 0 0 0 1px rgba(255,255,255,.06)}
