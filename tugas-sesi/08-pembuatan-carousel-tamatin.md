@@ -36,3 +36,6 @@ Papan tidak lagi merender carousel sendiri (desain lama). Kartu carousel di kolo
 3. `db_write` merge `carousel.gambar` (url /_blob), `carousel.slides` (termasuk CTA), `carousel.status:"jadi"`, job selesai; pindahkan kartu ke "final" dengan `finalAt`.
 4. Kirim preview semua slide + zip "<tanggal> <judul>" ke Kanu.
 Carousel yang sudah terjadwal atau tayang tidak disentuh.
+
+## Gaya teks isi slide (28 Des 2026, permintaan Kanu)
+Bahasa informal, santai, to the point; satu slide satu ide, maksimal 1-2 kalimat pendek + poin bila perlu. Judul langkah pendek ("1. Pilih satu buku aja"). Tanpa pembukaan/penutup bertele-tele. Caption singkat, diakhiri 3 tagar #Tamatin #BacaBuku #BukuTamat.
