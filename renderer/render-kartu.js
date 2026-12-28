@@ -99,7 +99,7 @@ function ctaHtml(sl, i, n, cfg) {
   if (sl.cukup) t += `<p class="cukup">${esc(sl.cukup)}</p>`;
   if (sl.poin && sl.poin.length) t += `<div class="poin">${sl.poin.map((x, k) => `<div class="row"><span class="n">${k + 1}</span><span class="t">${rich(x)}</span></div>`).join('')}</div>`;
   if (sl.aksi) t += `<div class="aksi">${rich(sl.aksi)}</div>`;
-  return `<div class="root"><img class="bg" src="aset/kanvas-${kanvas}.png"><div class="brand">Tamatin</div>
+  return `<div class="root"><img class="bg" src="aset/kanvas-${kanvas}.png">
 <div class="stage cta" data-first="0"><div class="txt">${t}</div><div class="dev"><div class="lap"><div class="scr"><img src="aset/${lap}" style="object-position:50% ${sl.laptopY == null ? 0 : sl.laptopY}%"></div><div class="base"></div></div><div class="s23"><i class="pb p1"></i><i class="pb p2"></i><div class="scn"><img src="aset/${hp}"></div></div></div></div><div class="foot">@tamatinbooks · ${i + 1}/${n}</div></div>`;
 }
 function slideHtml(sl, i, n, cfg) {
@@ -120,7 +120,7 @@ function slideHtml(sl, i, n, cfg) {
   if (sl.tanya) t += `<p class="tanya" data-t>${rich(sl.tanya)}</p>`;
   if (sl.aksi) t += `<div class="aksi">${rich(sl.aksi)}</div>`;
   const vert = (first && !g) || (!g && !hasPoin && (sl.isi || []).join('').length < 260) ? 'center' : 'top';
-  return `<div class="root"><img class="bg" src="aset/kanvas-${kanvas}.png"><div class="brand">Tamatin</div>
+  return `<div class="root"><img class="bg" src="aset/kanvas-${kanvas}.png">
 <div class="stage ${rata}" data-v="${vert}" data-first="${first ? 1 : 0}"><div class="txt">${t}</div>${visHtml(g)}</div><div class="foot">@tamatinbooks · ${i + 1}/${n}</div></div>`;
 }
 module.exports = async function (cfg0, inp, outDir) {
