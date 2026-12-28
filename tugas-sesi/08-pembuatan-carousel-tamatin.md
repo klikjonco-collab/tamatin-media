@@ -13,3 +13,14 @@ Sumber berita: gambar berita asli (screenshot) lewat gambar.src; bila belum ada 
 - Isi slide lebih ringkas tapi komprehensif; slide CTA selling = "Cek link di bio" + visual aplikasi Tamatin; carousel edukasi = ajakan komentar/simpan/bagikan.
 - Carousel di kolom PROCESS: render PNG (renderer/render-kartu.js) ke folder <slug>-<tanggal tayang>-v4 di repo, git push, isi carousel.gambar (raw URL), unggah juga PNG/JPEG ke aset papan (upload_asset) dan pakai url /_blob/... di carousel.gambar agar pratinjau tampil di kartu. Kirim preview semua slide + zip "<tanggal> <judul>". Lalu pindahkan kartu ke kolom FINAL.
 - Kartu dari Final ke Scheduling dipindahkan Kanu sendiri. Penjadwalan Repliz hanya setelah tombol "Konfirmasi jadwal" ditekan (lihat 02 dan 03).
+
+## Slide CTA terpisah (perintah Kanu 28 Des 2026)
+Berlaku untuk carousel BARU dan yang belum masuk Scheduling. Carousel yang sudah dijadwalkan atau tayang JANGAN diubah atau dirender ulang.
+- Penutup materi dan CTA adalah DUA slide berbeda. Penutup materi (ringkasan, ajakan komentar/simpan/bagikan) tetap di slide sebelum CTA; CTA selalu slide paling akhir.
+- Slide CTA (renderer: slide {"cta": true}) isinya tetap:
+  judul "Tamatin bukunya, *Pamerin kartunya.*"
+  isi "Nyatat buku udah gak perlu langganan bulanan lagi."
+  cukup "Cukup:" dan poin 1 "Tulis judul bukunya", 2 "Catat sesinya", 3 "Progres bacamu kelihatan"
+  aksi "Mau coba Tamatin? *Cek link-nya di bio.*"
+  visual: laptop (layar statistik, hp-statistik.webp) + HP (hp-catatan.webp). Layar laptop memakai tangkapan layar HP (aset/hp-*.webp) yang diregangkan; ganti dengan tangkapan layar desktop asli bila Kanu menyediakan (field "laptop" dan "hp" menerima nama berkas di renderer/aset).
+- Jumlah slide tetap 7 sampai 10 termasuk slide CTA.

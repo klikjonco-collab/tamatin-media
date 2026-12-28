@@ -56,6 +56,23 @@ h1{margin:0;font-family:Caveat,cursive;font-weight:700;line-height:1.08;color:${
 .berita img{display:block;width:100%;height:240px;object-fit:cover;border-radius:16px;margin-bottom:20px}
 .foto img{display:block;max-width:100%;max-height:100%;border-radius:22px;box-shadow:0 18px 36px rgba(0,0,0,.2)}
 .foto .cp{font-weight:600;font-size:24px;color:${C.meta};margin-top:12px}
+
+.stage.cta{left:100px;top:312px;width:880px;height:1050px;justify-content:flex-start;align-items:center;text-align:center}
+.stage.cta .txt{align-items:center;gap:18px}
+.stage.cta h1{font-size:64px}
+.stage.cta .isi{font-size:40px;line-height:1.4}
+.stage.cta .cukup{margin:6px 0 -4px;font-weight:700;font-size:40px;color:${C.ink}}
+.stage.cta .poin{align-items:flex-start;width:auto;gap:12px}
+.stage.cta .row .n{width:52px;height:52px;font-size:32px}
+.stage.cta .row .t{font-size:40px}
+.stage.cta .aksi{font-size:36px;padding:18px 40px;margin-top:8px}
+.dev{position:relative;margin-top:auto;width:820px;height:380px;flex:none}
+.lap{position:absolute;left:0;bottom:0;width:560px}
+.lap .scr{width:560px;height:350px;border:12px solid #111;border-bottom-width:14px;border-radius:20px 20px 4px 4px;background:#f4f1e6;overflow:hidden;box-shadow:0 20px 36px rgba(0,0,0,.25)}
+.lap .scr img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.lap .base{width:640px;height:18px;margin-left:-40px;background:linear-gradient(#cfd2d8,#9fa3ab);border-radius:2px 2px 18px 18px;box-shadow:0 8px 14px rgba(0,0,0,.2)}
+.dev .phone{position:absolute;right:0;bottom:6px;height:330px;padding:9px;border-radius:50px}
+.dev .phone img{height:100%;border-radius:42px}
 `;
 const COMP = [[/tamat|pamer|bukti|kartu/i, 'kartu-tamat.webp', 'kartu'], [/catat|poin|tulis|kalimat/i, 'hp-catatan.webp', 'phone'], [/rak|tumpuk|koleksi/i, 'hp-rak.webp', 'phone'], [/hari|target|streak|statistik|halaman/i, 'hp-statistik.webp', 'phone']];
 function pickComp(sl) { const t = [sl.judul, sl.sub, (sl.isi || []).join(' '), (sl.poin || []).join(' '), sl.tanya, sl.aksi].join(' '); for (const [re, f, k] of COMP) if (re.test(t)) return [f, k]; return ['hp-beranda.webp', 'phone'] }
@@ -68,7 +85,21 @@ function visHtml(g) {
   if (g.jenis === 'foto') return `<div class="vis foto" data-h><img src="${img(g.src)}">${g.cap ? `<div class="cp">${esc(g.cap)}</div>` : ''}</div>`;
   return '';
 }
+
+function ctaHtml(sl, i, n, cfg) {
+  const kanvas = sl.kanvas || ((i + cfg.mulai) % 2 ? 'krem' : 'putih');
+  const lap = sl.laptop || 'hp-statistik.webp', hp = sl.hp || 'hp-catatan.webp';
+  let t = '';
+  if (sl.judul) t += `<h1>${rich(sl.judul)}</h1>`;
+  (sl.isi || []).forEach(x => t += `<p class="isi">${rich(x)}</p>`);
+  if (sl.cukup) t += `<p class="cukup">${esc(sl.cukup)}</p>`;
+  if (sl.poin && sl.poin.length) t += `<div class="poin">${sl.poin.map((x, k) => `<div class="row"><span class="n">${k + 1}</span><span class="t">${rich(x)}</span></div>`).join('')}</div>`;
+  if (sl.aksi) t += `<div class="aksi">${rich(sl.aksi)}</div>`;
+  return `<div class="root"><img class="bg" src="aset/kanvas-${kanvas}.png"><div class="brand">Tamatin</div>
+<div class="stage cta" data-first="0"><div class="txt">${t}</div><div class="dev"><div class="lap"><div class="scr"><img src="aset/${lap}"></div><div class="base"></div></div><div class="phone"><img src="aset/${hp}"></div></div></div><div class="foot">@tamatinbooks · ${i + 1}/${n}</div></div>`;
+}
 function slideHtml(sl, i, n, cfg) {
+  if (sl.cta) return ctaHtml(sl, i, n, cfg);
   const kanvas = sl.kanvas || ((i + cfg.mulai) % 2 ? 'krem' : 'putih');
   const last = i === n - 1 && n > 2, first = i === 0;
   const hasPoin = sl.poin && sl.poin.length;
@@ -106,6 +137,7 @@ module.exports = async function (cfg0, inp, outDir) {
       // ukuran tetap sesuai arahan Kanu (25 Des 2026): hook cover 96px, judul slide 64px bold, isi materi regular 48px,
       // poin bold 48px dengan nomor di lingkaran merah, sub judul 40px bold. Tidak diubah otomatis.
       const ts = first ? 96 : 64, bs = 48;
+      if (st.classList.contains('cta')) return { ts: 64, bs: 40, th: tx.offsetHeight, shown: true, overflow: tx.offsetHeight + 380 + 30 > 1050 };
       st.querySelectorAll('[data-t]').forEach(e => e.style.fontSize = (e.classList.contains('tanya') ? 64 : ts) + 'px');
       st.querySelectorAll('[data-b]').forEach(e => e.style.fontSize = bs + 'px');
       const minVis = vis ? (vis.querySelector('.buku,.berita') ? 190 : 380) : 0, gap = 36;
