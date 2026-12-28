@@ -88,7 +88,7 @@ function visHtml(g) {
 
 function ctaHtml(sl, i, n, cfg) {
   const kanvas = sl.kanvas || ((i + cfg.mulai) % 2 ? 'krem' : 'putih');
-  const lap = sl.laptop || 'hp-statistik.webp', hp = sl.hp || 'hp-catatan.webp';
+  const lap = sl.laptop || 'hp-beranda.webp', hp = sl.hp || 'hp-beranda.webp';
   let t = '';
   if (sl.judul) t += `<h1>${rich(sl.judul)}</h1>`;
   (sl.isi || []).forEach(x => t += `<p class="isi">${rich(x)}</p>`);
