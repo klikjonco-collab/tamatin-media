@@ -236,4 +236,42 @@ const a8: Plan = {
       texts: [{s: 'Cek link-nya di *bio,* ya.', at: 30.55, y: 340, size: 104, align: 'center', x: 40, w: 1000}], sfx: [k(31.35, 'tick', 0.8), k(31.45, 'pop', 0.5)]},
   ],
 };
-export const PLANS: Record<string, Plan> = {a3, a4, r2, r3, a5, a6, a7, a8};
+/* A10 (w2c) · bofu · Lavender terang · "Satu aplikasi pencatat bacaan yang nggak nagih tiap bulan" */
+const a10: Plan = {
+  id: 'a10', tema: 'lavender', nada: 'terang', dur: 31.6,
+  scenes: [
+    {t0: 0, t1: 4.3, v: 'W2cBills', vp: {clear: 3.45},
+      texts: [{s: 'Satu aplikasi pencatat bacaan yang *nggak nagih* kamu tiap bulan.', at: 0.5, y: 220, size: 76}],
+      sfx: [1.0, 1.5, 2.0, 2.5, 3.0].map((t) => k(t, 'pop', 0.4)).concat([k(3.45, 'thud', 0.6), k(3.5, 'swish', 0.4)])},
+    {t0: 4.3, t1: 6.95, enter: 'left', tone: 'alt', v: 'W2cLogo', vp: {at: 5.45},
+      texts: [{s: 'Ada dong,', at: 4.45, y: 250, size: 110, hide: 5.35}, {s: 'namanya *Tamatin.*', at: 5.45, y: 250, size: 104}],
+      sfx: [k(5.5, 'pop', 0.5), k(5.75, 'chime', 0.5)]},
+    {t0: 6.95, t1: 12.85, enter: 'up', v: 'W2cFeatures', vp: {a: 7.0, b: 8.25, c: 9.35, d: 9.8, e: 11.1},
+      texts: [
+        {s: '*Koleksi.*', at: 7.0, y: 230, size: 124, align: 'left'},
+        {s: '*Target* harian.', at: 8.25, y: 230, size: 116, align: 'right'},
+        {s: '*Streak,*', at: 9.35, y: 230, size: 108, align: 'left'},
+        {s: '*catatan* bacaan.', at: 9.8, y: 230, size: 96, align: 'right'},
+        {s: 'Semuanya di *satu tempat.*', at: 11.1, y: 230, size: 90, align: 'center', x: 60, w: 960}],
+      sfx: [k(7.05, 'pop', 0.4), k(8.3, 'pop', 0.4), k(9.4, 'pop', 0.4), k(9.85, 'pop', 0.4), k(11.15, 'swish', 0.4), k(11.5, 'chime', 0.5)]},
+    {t0: 12.85, t1: 15.8, enter: 'right', tone: 'alt', v: 'W2cAutofill', vp: {type: 12.95, fill: 14.2, card: 14.7},
+      texts: [{s: 'Tulis *judulnya,*', at: 12.85, y: 230, size: 96, hide: 13.75}, {s: 'data *penulisnya* muncul sendiri.', at: 13.85, y: 230, size: 80}],
+      sfx: [13.0, 13.12, 13.24, 13.36, 13.48, 13.6].map((t) => k(t, 'tick', 0.3)).concat([k(14.2, 'chime', 0.5), k(14.7, 'pop', 0.5)])},
+    {t0: 15.8, t1: 18.9, enter: 'up', v: 'W2cBarcode', vp: {scan: 16.5, x: 17.95},
+      texts: [{s: 'Udah gak perlu *scan* nomor ISBN-nya dulu.', at: 15.95, y: 230, size: 84, align: 'center', x: 60, w: 960}],
+      sfx: [k(16.5, 'swish', 0.4), k(17.1, 'swish', 0.4), k(17.7, 'swish', 0.3), k(17.98, 'stamp', 0.6)]},
+    {t0: 18.9, t1: 22.15, enter: 'left', tone: 'alt', v: 'W2cStorage', vp: {a: 19.2, b: 20.75, chk: 21.55},
+      texts: [{s: 'Datanya disimpan di *perangkatmu*', at: 19.0, y: 230, size: 80, hide: 20.65}, {s: 'dan *Google Drive.*', at: 20.75, y: 230, size: 110}],
+      sfx: [k(19.25, 'pop', 0.4), k(20.8, 'pop', 0.4), k(21.0, 'tick', 0.4), k(21.55, 'chime', 0.6)]},
+    {t0: 22.15, t1: 25.0, enter: 'up', v: 'W2cPayOnce', vp: {a: 22.7, b: 23.75},
+      texts: [{s: 'Bayar *sekali* aja,', at: 22.25, y: 230, size: 108, hide: 23.65}, {s: 'tanpa *tagihan bulanan.*', at: 23.75, y: 230, size: 90}],
+      sfx: [k(22.7, 'thud', 0.6), k(22.75, 'pop', 0.5)].concat([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((i) => k(23.9 + i * 0.06, 'tick', 0.15)))},
+    {t0: 25.0, t1: 27.45, enter: 'right', tone: 'alt', v: 'W2cLicense', vp: {a: 25.2, b: 26.25},
+      texts: [{s: 'Satu *lisensi,*', at: 25.1, y: 230, size: 108, hide: 26.0}, {s: 'bisa buat *dua perangkat.*', at: 26.1, y: 230, size: 88}],
+      sfx: [k(25.2, 'pop', 0.5), k(26.3, 'swish', 0.4), k(26.6, 'pop', 0.4), k(26.85, 'pop', 0.4)]},
+    {t0: 27.45, t1: 31.6, enter: 'up', v: 'W2cCTA', vp: {btn: 27.9, pill: 29.0},
+      texts: [{s: 'Mau coba dulu *demonya?*', at: 27.5, y: 230, size: 96, hide: 28.6}, {s: 'Cek link-nya di bio,', at: 28.7, y: 230, size: 96}, {s: '*sekarang!*', at: 29.9, y: 390, size: 130}],
+      sfx: [k(27.9, 'pop', 0.5), k(29.0, 'pop', 0.5), k(29.95, 'chime', 0.6), k(30.3, 'tick', 0.5)]},
+  ],
+};
+export const PLANS: Record<string, Plan> = {a3, a4, r2, r3, a5, a6, a7, a8, a10};

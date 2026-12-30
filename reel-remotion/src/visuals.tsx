@@ -6,4 +6,5 @@ import {VIS_A5} from './vis_a5';
 import {VIS_A6} from './vis_a6';
 import {VIS_A7} from './vis_a7';
 import {VIS_A8} from './vis_a8';
-export const VIS: Record<string, any> = {...VIS_A3, ...VIS_A4, ...VIS_R2, ...VIS_R3, ...VIS_A5, ...VIS_A6, ...VIS_A7, ...VIS_A8};
+import {VIS_A10} from './vis_a10';
+export const VIS: Record<string, any> = {...VIS_A3, ...VIS_A4, ...VIS_R2, ...VIS_R3, ...VIS_A5, ...VIS_A6, ...VIS_A7, ...VIS_A8, ...VIS_A10};
